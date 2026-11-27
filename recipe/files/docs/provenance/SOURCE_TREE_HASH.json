@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "couchdb",
+  "repo": "https://github.com/apache/couchdb",
+  "ref": "3.5.3",
+  "commit": "7a1f97558cea50d7e79604c3f0707d4adfad3708",
+  "tree_listing_sha256": "bc80e8228ac6505f45587d14b5ab2e935dc5164e58db5a3694af9063e0cd747b",
+  "file_count": 1514
+}

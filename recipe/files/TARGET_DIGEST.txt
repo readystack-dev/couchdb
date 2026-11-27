@@ -1,0 +1,8 @@
+image_manifest_digest=sha256:788a2d396facbfd51dc3954aa6e5d0f00da057d53364a7538b4620dc40d369e1
+config_digest=sha256:ac24f5d2e6137109788a545399e59fe93cd4311080177a62ae33a5f4b39d8a47
+tag=readystack/couchdb:3.5.3-CE-ubuntu24.04-r5
+probe_port=5984
+probe_path=/_up
+probe_timeout=180
+verify_env=COUCHDB_USER=admin
+verify_secret=COUCHDB_PASSWORD

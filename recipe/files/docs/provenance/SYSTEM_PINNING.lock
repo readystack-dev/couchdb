@@ -1,0 +1,10 @@
+ca-certificates
+curl
+tzdata
+tini
+libssl3t64
+libtinfo6
+zlib1g
+libstdc++6
+libmozjs-115-0t64
+libicu74

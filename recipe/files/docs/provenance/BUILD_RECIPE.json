@@ -1,0 +1,74 @@
+{
+  "schema": "kitforge.build_recipe.v1",
+  "slug": "couchdb",
+  "image": "readystack/couchdb:3.5.3-CE-ubuntu24.04-r5",
+  "build_method": "source-rebuild-erlang",
+  "source": {
+    "repo": "https://github.com/apache/couchdb",
+    "ref": "3.5.3",
+    "commit": "7a1f97558cea50d7e79604c3f0707d4adfad3708",
+    "build_system": "configure + rebar (CouchDB) on OTP built from source",
+    "builder_image": "ubuntu:24.04",
+    "offline_builder_image": "ubuntu:24.04",
+    "otp_version": "28",
+    "otp_source": {
+      "version": "28.5.0.8",
+      "url": "https://github.com/erlang/otp/releases/download/OTP-28.5.0.8/otp_src_28.5.0.8.tar.gz",
+      "sha256": "8a696e15bcbe5d57197b1f4c03c92d415f9fd9af70f9222a05911c8a5463cba6",
+      "configure_flags": [
+        "--without-javac",
+        "--without-wx",
+        "--without-odbc",
+        "--disable-sctp",
+        "--enable-jit"
+      ]
+    },
+    "elixir_source": {
+      "version": "1.20.4",
+      "url": "https://github.com/elixir-lang/elixir/archive/v1.20.4.tar.gz",
+      "sha256": "2f87be1702583ecbeee82c0ad4d6353de96463cfa0fa6e7557e05f68d90da869"
+    },
+    "_toolchain_note": "OTP 28.5.0.8 and Elixir 1.20.4 are the same sha256-pinned sources as strategies/rabbitmq.json. CouchDB 3.5.3 requires OTP 27, 28 or 29 (rebar.config.script require_otp_vsn); Ubuntu 24.04's own erlang is 25.3. Elixir is a build-stage tool the kit always compiles with OTP; CouchDB's release does not use it.",
+    "otp_in_runtime": false,
+    "build_packages": [
+      "build-essential",
+      "git",
+      "curl",
+      "ca-certificates",
+      "pkg-config",
+      "perl",
+      "python3",
+      "libssl-dev",
+      "libncurses-dev",
+      "zlib1g-dev",
+      "libmozjs-115-dev",
+      "libicu-dev"
+    ],
+    "vendor_cmd": "curl -fsSL --retry 5 -o /tmp/couchdb.tar.gz https://archive.apache.org/dist/couchdb/source/3.5.3/apache-couchdb-3.5.3.tar.gz && echo \"ae0bb374cc89900d6cb1dfb8d8e80c799186dcf2d143ca886296c230af420896  /tmp/couchdb.tar.gz\" | sha256sum -c - && find /src -mindepth 1 -maxdepth 1 -exec rm -rf {} + && tar -xzf /tmp/couchdb.tar.gz -C /src --strip-components 1 --no-same-owner && rm -f /tmp/couchdb.tar.gz && grep -qx 'git_sha=7a1f97558' version.mk && test -d share/www && test -x bin/rebar && test -d src/couch_quickjs",
+    "_vendor_note": "Replaces the git checkout with Apache's voted source release of the same commit (version.mk git_sha 7a1f97558): the release tarball is what Apache publishes as CouchDB's source, and it already carries the Erlang dependencies, rebar/rebar3 and the built Fauxton UI, which a git checkout fetches from GitHub and npm at configure time.",
+    "offline_build_cmd": "rm -rf .git && ./configure --spidermonkey-version 115 && make release && tar -C rel --sort=name --mtime=\"@${SOURCE_DATE_EPOCH}\" --owner=0 --group=0 --numeric-owner -cf couchdb-release.tar couchdb",
+    "_offline_build_note": "The kit makes a throwaway git commit for erlang.mk products; CouchDB's Makefile treats a tree without .git as a release (IN_RELEASE: version from version.mk, git_sha 7a1f97558, the prebuilt docs and Fauxton), so it is removed first. `make release` builds the Erlang apps, the NIFs (ICU collation, jiffy, snappy, b64url, exxhash), couchjs on SpiderMonkey 115 and QuickJS, and assembles rel/couchdb with its own ERTS.",
+    "install": {
+      "extract_to": "/opt/couchdb",
+      "strip_components": 1,
+      "package_glob": "couchdb-release.tar"
+    },
+    "source_date_epoch": 1795672782,
+    "source_date_epoch_provenance": "the time release 3.5.3-CE-ubuntu24.04-r5 was cut (2026-11-26T05:59:42Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7a1f97558cea, dated 2026-10-07T00:23:19Z (source.commit_epoch).",
+    "source_date_epoch_basis": "release-cut",
+    "commit_epoch": 1791332599
+  },
+  "binaries_from_source": null,
+  "runtime_packages": [
+    "ca-certificates",
+    "curl",
+    "tzdata",
+    "tini",
+    "libssl3t64",
+    "libtinfo6",
+    "zlib1g",
+    "libstdc++6",
+    "libmozjs-115-0t64",
+    "libicu74"
+  ]
+}

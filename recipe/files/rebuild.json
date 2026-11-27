@@ -1,0 +1,39 @@
+{
+  "bases": [
+    {
+      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
+      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
+      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+    }
+  ],
+  "engine": {
+    "archive": "toolchain/buildkit.tar",
+    "image_digest": "sha256:e0e67ea9c4bb07bdef683e29f70f3b623d1eb9c82274a9ec04e6bb0511449fb0",
+    "kind": "buildkit",
+    "tag": "moby/buildkit:v0.31.2"
+  },
+  "inputs": {
+    "context": ".",
+    "dockerfile": "Dockerfile.offline.pinned",
+    "mtime_policy": "clamp",
+    "source_date_epoch": 1795672782,
+    "tree_hash": "sha256:9a552a992b6814ed1baaa7097cf76400f9e3ad39953b413279a41dbd3aec75bb"
+  },
+  "probe": {
+    "env": {
+      "COUCHDB_USER": "admin"
+    },
+    "http_path": "/_up",
+    "port": 5984,
+    "secrets": [
+      "COUCHDB_PASSWORD"
+    ],
+    "timeout_s": 180
+  },
+  "schema": "readystack-rebuild-bundle/v0.1",
+  "subject": {
+    "config_digest": "sha256:ac24f5d2e6137109788a545399e59fe93cd4311080177a62ae33a5f4b39d8a47",
+    "image_manifest_digest": "sha256:788a2d396facbfd51dc3954aa6e5d0f00da057d53364a7538b4620dc40d369e1",
+    "name": "docker.io/readystack/couchdb:3.5.3-CE-ubuntu24.04-r5"
+  }
+}
