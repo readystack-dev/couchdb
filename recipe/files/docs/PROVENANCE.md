@@ -1,4 +1,4 @@
-# Provenance — Apache CouchDB (`3.5.3-CE-ubuntu24.04-r5`)
+# Provenance — Apache CouchDB (`3.5.3-CE-ubuntu24.04-r6`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-erlang`; base image `ubuntu:24.04`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1795672782` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796190629` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/couchdb:3.5.3-CE-ubuntu24.04-r5` — index digest `sha256:bcb40c9e65ed10c0c936dd14cc9eb827372c91e1f78608a27f26e993e291d67c` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:788a2d396facbfd51dc3954aa6e5d0f00da057d53364a7538b4620dc40d369e1` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/couchdb:3.5.3-CE-ubuntu24.04-r6` — index digest `sha256:ade3909d5da1265476cf5b6495ef655be5130f1dbcedfab3c04d3c4dd421fc2a` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:5c0f9725fd886525883a5965f3c3b0eb4a44ea33f9cf893e03344bde3da96ef1` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/couchdb:3.5.3-CE-ubuntu24.04-r5`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/couchdb:3.5.3-CE-ubuntu24.04-r6`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r5.trail.json`, published beside this archive and signed with the release key (`ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r5.trail.json.sigstore`), and readable at https://readystack.dev/products/couchdb/trail/3.5.3-CE-ubuntu24.04-r5.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r6.trail.json`, published beside this archive and signed with the release key (`ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r6.trail.json.sigstore`), and readable at https://readystack.dev/products/couchdb/trail/3.5.3-CE-ubuntu24.04-r6.
 

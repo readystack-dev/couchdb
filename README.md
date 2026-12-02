@@ -6,13 +6,13 @@
 
 # Apache CouchDB: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/couchdb:3.5.3-CE-ubuntu24.04-r5`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/couchdb:3.5.3-CE-ubuntu24.04-r6`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [3.5.3-CE-ubuntu24.04-r5](https://github.com/readystack-dev/couchdb/releases/tag/3.5.3-CE-ubuntu24.04-r5)
-- Image: [`docker.io/readystack/couchdb:3.5.3-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/couchdb/tags), manifest digest `sha256:788a2d396facbfd51dc3954aa6e5d0f00da057d53364a7538b4620dc40d369e1`
+- Release: [3.5.3-CE-ubuntu24.04-r6](https://github.com/readystack-dev/couchdb/releases/tag/3.5.3-CE-ubuntu24.04-r6)
+- Image: [`docker.io/readystack/couchdb:3.5.3-CE-ubuntu24.04-r6`](https://hub.docker.com/r/readystack/couchdb/tags), manifest digest `sha256:5c0f9725fd886525883a5965f3c3b0eb4a44ea33f9cf893e03344bde3da96ef1`
 - Product page: https://readystack.dev/products/couchdb
 - Source and build recipe: https://readystack.dev/products/couchdb/recipe
-- Build trail: https://readystack.dev/products/couchdb/trail/3.5.3-CE-ubuntu24.04-r5
+- Build trail: https://readystack.dev/products/couchdb/trail/3.5.3-CE-ubuntu24.04-r6
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=couchdb
 
 ## The image
@@ -21,12 +21,12 @@ A single container running one CouchDB node as the non-root user couchdb (uid 59
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-11-27 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-02 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 98 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`couchdb`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-11-27; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-02; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/couchdb.
@@ -35,7 +35,7 @@ Apache CouchDB is distributed under its upstream licence (Apache-2.0); the kit c
 
 ## Download
 
-From the [3.5.3-CE-ubuntu24.04-r5 release](https://github.com/readystack-dev/couchdb/releases/tag/3.5.3-CE-ubuntu24.04-r5): `ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r5.tar.gz` (432.1 MB), SHA-256 `1942e35d7133493c45387535f464b2964fed243f3f8c110381cbffe7ebaddc61`.
+From the [3.5.3-CE-ubuntu24.04-r6 release](https://github.com/readystack-dev/couchdb/releases/tag/3.5.3-CE-ubuntu24.04-r6): `ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r6.tar.gz` (429.4 MB), SHA-256 `e796c0385b344efad93307ea6afdcf4bf4614fa1827566db21df9b2e4654d94c`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -47,18 +47,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r5.rebuild.json.sigstore ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r5.rebuild.json
+  --bundle ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r6.rebuild.json.sigstore ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r6.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r5.tar.gz
-cd 3.5.3-CE-ubuntu24.04-r5
+tar -xpzf ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r6.tar.gz
+cd 3.5.3-CE-ubuntu24.04-r6
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r5.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r6.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
