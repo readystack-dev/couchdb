@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "couchdb",
-  "image": "readystack/couchdb:3.5.3-CE-ubuntu24.04-r7",
+  "image": "readystack/couchdb:3.5.3-CE-ubuntu24.04-r8",
   "build_method": "source-rebuild-erlang",
   "source": {
     "repo": "https://github.com/apache/couchdb",
@@ -53,8 +53,8 @@
       "strip_components": 1,
       "package_glob": "couchdb-release.tar"
     },
-    "source_date_epoch": 1796335219,
-    "source_date_epoch_provenance": "the time release 3.5.3-CE-ubuntu24.04-r7 was cut (2026-12-03T22:00:19Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7a1f97558cea, dated 2026-10-07T00:23:19Z (source.commit_epoch).",
+    "source_date_epoch": 1796761586,
+    "source_date_epoch_provenance": "the time release 3.5.3-CE-ubuntu24.04-r8 was cut (2026-12-08T20:26:26Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7a1f97558cea, dated 2026-10-07T00:23:19Z (source.commit_epoch).",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1791332599
   },

@@ -34,10 +34,15 @@
       "min_version": "3.0.13-0ubuntu3.18",
       "package": "openssl",
       "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
+    },
+    {
+      "min_version": "74.2-1ubuntu3.3",
+      "package": "libicu74",
+      "reason": "UBUNTU-CVE-2025-5222, USN-9584-1: libicu74 74.2-1ubuntu3.2 -> 74.2-1ubuntu3.3"
     }
   ],
   "build_method": "source-rebuild-erlang",
-  "chain_id": 1453,
+  "chain_id": 1501,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -119,9 +124,9 @@
     "otp_version": "28",
     "ref": "3.5.3",
     "repo": "https://github.com/apache/couchdb",
-    "source_date_epoch": 1796335219,
+    "source_date_epoch": 1796761586,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.5.3-CE-ubuntu24.04-r7 was cut (2026-12-03T22:00:19Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7a1f97558cea, dated 2026-10-07T00:23:19Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 3.5.3-CE-ubuntu24.04-r8 was cut (2026-12-08T20:26:26Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7a1f97558cea, dated 2026-10-07T00:23:19Z (source.commit_epoch).",
     "vendor_cmd": "curl -fsSL --retry 5 -o /tmp/couchdb.tar.gz https://archive.apache.org/dist/couchdb/source/3.5.3/apache-couchdb-3.5.3.tar.gz && echo \"ae0bb374cc89900d6cb1dfb8d8e80c799186dcf2d143ca886296c230af420896  /tmp/couchdb.tar.gz\" | sha256sum -c - && find /src -mindepth 1 -maxdepth 1 -exec rm -rf {} + && tar -xzf /tmp/couchdb.tar.gz -C /src --strip-components 1 --no-same-owner && rm -f /tmp/couchdb.tar.gz && grep -qx 'git_sha=7a1f97558' version.mk && test -d share/www && test -x bin/rebar && test -d src/couch_quickjs"
   },
   "version": "3.5.3"
