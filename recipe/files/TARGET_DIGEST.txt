@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:d3ff44e44184150d7f04b1b3cb1f16b0c2093081f120caa25c2d4f5f165afcc9
-config_digest=sha256:18a3e9a7666d4b9de068999b3a0dd690cd8224bb499c01784367150feabe4fa1
-tag=readystack/couchdb:3.5.3-CE-ubuntu24.04-r8
+image_manifest_digest=sha256:4ba6066615444d3f604882c6bbc208b931012049e00db6cff1c294917615d41b
+config_digest=sha256:9b2c3434eca08b03b541f7cf7105db5f3493e481b0722b26067215f24f19cdb4
+tag=readystack/couchdb:3.5.3-CE-ubuntu24.04-r9
 probe_port=5984
 probe_path=/_up
 probe_timeout=180

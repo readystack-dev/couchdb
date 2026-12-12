@@ -1,6 +1,6 @@
-# Build kit for `readystack/couchdb:3.5.3-CE-ubuntu24.04-r8`
+# Build kit for `readystack/couchdb:3.5.3-CE-ubuntu24.04-r9`
 
-This archive rebuilds the linux/amd64 image `readystack/couchdb:3.5.3-CE-ubuntu24.04-r8` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:d3ff44e44184150d7f04b1b3cb1f16b0c2093081f120caa25c2d4f5f165afcc9` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/couchdb:3.5.3-CE-ubuntu24.04-r9` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:4ba6066615444d3f604882c6bbc208b931012049e00db6cff1c294917615d41b` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/couchdb; the product page is https://readystack.dev/products/couchdb.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r8.tar.gz    # -p keeps each file's mode
-cd 3.5.3-CE-ubuntu24.04-r8
+tar -xpzf ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r9.tar.gz    # -p keeps each file's mode
+cd 3.5.3-CE-ubuntu24.04-r9
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r8.rebuild.json.sigstore https://readystack.dev/api/kit/couchdb/3.5.3-CE-ubuntu24.04-r8/files/ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r8.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r8.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r9.rebuild.json.sigstore https://readystack.dev/api/kit/couchdb/3.5.3-CE-ubuntu24.04-r9/files/ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r9.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-couchdb-3.5.3-CE-ubuntu24.04-r9.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).
