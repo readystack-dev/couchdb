@@ -46,9 +46,9 @@
       "reason": "UBUNTU-CVE-2026-102010, USN-9787-1: gcc-14-base 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
     },
     {
-      "min_version": "5.38.2-3.2ubuntu0.8",
+      "min_version": "5.38.2-3.2ubuntu0.9",
       "package": "perl-base",
-      "reason": "USN-9806-1: perl-base 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8"
+      "reason": "UBUNTU-CVE-2017-20230, UBUNTU-CVE-2025-40909, UBUNTU-CVE-2026-139841, UBUNTU-CVE-2026-139842 \u2026: perl-base 5.38.2-3.2ubuntu0.8 -> 5.38.2-3.2ubuntu0.9"
     },
     {
       "min_version": "1:4.13+dfsg1-4ubuntu3.4",
@@ -59,10 +59,15 @@
       "min_version": "1:4.13+dfsg1-4ubuntu3.4",
       "package": "passwd",
       "reason": "USN-9867-1: passwd 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4"
+    },
+    {
+      "min_version": "8.5.0-2ubuntu10.17",
+      "package": "curl",
+      "reason": "CVE-2026-8926, UBUNTU-CVE-2026-111480, UBUNTU-CVE-2026-111481, UBUNTU-CVE-2026-111482 \u2026: curl 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
     }
   ],
   "build_method": "source-rebuild-erlang",
-  "chain_id": 1671,
+  "chain_id": 1695,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -144,9 +149,9 @@
     "otp_version": "28",
     "ref": "3.5.3",
     "repo": "https://github.com/apache/couchdb",
-    "source_date_epoch": 1797530502,
+    "source_date_epoch": 1797614795,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.5.3-CE-ubuntu24.04-r11 was cut (2026-12-17T18:01:42Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7a1f97558cea, dated 2026-10-07T00:23:19Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 3.5.3-CE-ubuntu24.04-r12 was cut (2026-12-18T17:26:35Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 7a1f97558cea, dated 2026-10-07T00:23:19Z (source.commit_epoch).",
     "vendor_cmd": "curl -fsSL --retry 5 -o /tmp/couchdb.tar.gz https://archive.apache.org/dist/couchdb/source/3.5.3/apache-couchdb-3.5.3.tar.gz && echo \"ae0bb374cc89900d6cb1dfb8d8e80c799186dcf2d143ca886296c230af420896  /tmp/couchdb.tar.gz\" | sha256sum -c - && find /src -mindepth 1 -maxdepth 1 -exec rm -rf {} + && tar -xzf /tmp/couchdb.tar.gz -C /src --strip-components 1 --no-same-owner && rm -f /tmp/couchdb.tar.gz && grep -qx 'git_sha=7a1f97558' version.mk && test -d share/www && test -x bin/rebar && test -d src/couch_quickjs"
   },
   "version": "3.5.3"

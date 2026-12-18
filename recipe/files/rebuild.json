@@ -16,8 +16,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1797530502,
-    "tree_hash": "sha256:526777f14441c4fed6359bb897f8f8df57875ff714da166d135659bb15ad31e4"
+    "source_date_epoch": 1797614795,
+    "tree_hash": "sha256:4afb802ddeeb3c8d7c06b8d1599e9885e6dc944f4ddcb27fb7603e369edcdcd0"
   },
   "probe": {
     "env": {
@@ -32,8 +32,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:339230aa8a90389a5390f5690535afb0ae86a9e290a6fdbc640af0d262c00a29",
-    "image_manifest_digest": "sha256:9073fe787e32bf268f4f930572e41cd0be7dc6dafb511dd4fab74242b6710aaa",
-    "name": "docker.io/readystack/couchdb:3.5.3-CE-ubuntu24.04-r11"
+    "config_digest": "sha256:a442ea3241cedaca2754690b85e41458f5460e275f062eb535458349fb8ba7d4",
+    "image_manifest_digest": "sha256:b88c66d09ab28fea8714c8f5a4c3188aa41792ac82134c834a09bd74fdaba1e6",
+    "name": "docker.io/readystack/couchdb:3.5.3-CE-ubuntu24.04-r12"
   }
 }
